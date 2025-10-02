@@ -1,0 +1,23 @@
+spatial_outliers:
+    strength:
+        # Smoothing to apply to RBF interpolation with thin plate spline
+        smoothing: 1
+        # Fundamental misfit (which includes a term capturing the standard deviation of the interpolated misfit collection).
+        critical_misfit: 0.5 # s
+    directories:
+        # Directory containing the raw FMTOMO format teleseism pick files. The pick files for analysis must have the .ttr file extension.
+        tele_dir: ttrs
+        # Directory to store the filtered pick files (and plots if requested).
+        dest_dir: ttrs-filt
+        # Directory to store plots.
+        plots_dir: plotting
+    options:
+        # Whether to generate plots showing which picks were removed for each event or not.
+        make_plots: true
+        # Minimum number of picks required for each event.
+        min_picks: 3
+        # Station location filters.
+        min_lon: null
+        max_lon: null
+        min_lat: null
+        max_lat: null
