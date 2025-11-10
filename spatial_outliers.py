@@ -149,10 +149,15 @@ for f in tqdm(fs):
             # Identify the extrema of traveltimes (both observed and interpolated to ensure a common colormap for the two).
             max_tt = max(max(tt),max(predicted_tt))
             min_tt = min(min(tt),min(predicted_tt))
+            # Make the extrema symmetrical.
+            if abs(min_tt) > abs(max_tt):
+                max_tt = -min_tt
+            else:
+                min_tt = -max_tt
             # Identify the range of traveltimes.
             tt_range = max_tt - min_tt
             # Generate a colormap to cover the entire traveltime range.
-            the_cmap = mpl.colormaps["viridis_r"]
+            the_cmap = mpl.colormaps["seismic"]
             cmap = lambda x : the_cmap(int((x - min_tt)/tt_range * 255))
             # Initialize plot (two subplots in a row).
             fig,axs = plt.subplots(1,2,sharey=True,constrained_layout=True,figsize=(8,5))
@@ -169,9 +174,9 @@ for f in tqdm(fs):
             # Plot the stations with rejected picks (extreme misfits) as stars.
             for i in range(len(delta_tt)):
                 if delta_tt[i]>critical_misfit:
-                    ax.scatter(*sampler_xy[i],c="k",edgecolors="k",s=100,marker="*")
+                    ax.scatter(*sampler_xy[i],c="white",edgecolors="k",s=150,marker="*")
             # Plot the stations shaded by their misfit.
-            delta_plot = ax.scatter(*sampler_xy.T,c=delta_tt,cmap=mpl.colormaps["Reds"],vmin=min_delta_tt,vmax=max_delta_tt,edgecolors="k",s=20)
+            delta_plot = ax.scatter(*sampler_xy.T,c=delta_tt,cmap=mpl.colormaps["viridis_r"],vmin=min_delta_tt,vmax=max_delta_tt,edgecolors="k",s=20)
             ax.set_title("Predicted and abs(misfit)")
             ax.set_aspect("equal")
             # Move to plot on left.
