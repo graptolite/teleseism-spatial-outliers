@@ -75,7 +75,7 @@ for f in tqdm(fs):
     # Take only the active picks for further analysis (i.e., those that are specified by the ttr file's header).
     df = df.iloc[:n_picks]
     # Ensure a depth exists for all stations (picks).
-    df["depth"][df["depth"].isna()] = 0
+    df.loc[df["depth"].isna(),"depth"] = 0
     # Apply station location filter if requested
     if min_lon:
         df = df[df["lon"]>=min_lon]
@@ -187,7 +187,7 @@ for f in tqdm(fs):
             plt.colorbar(delta_plot,label="abs(misfit) /s",ax=axs[1])
             plt.colorbar(tt_scatter,label="tt /s",ax=axs[1])
             plt.savefig(os.path.join(plots_dir,f + ".pdf"))
-
+            plt.close("all")
 # Print stats.
 print("")
 print(total_rm,"pick(s) removed out of an unfiltered total of",total)
