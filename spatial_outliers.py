@@ -45,6 +45,7 @@ smoothing = strength_controls["smoothing"]
 tele_dir = dirs["tele_dir"]
 dest_dir = dirs["dest_dir"]
 plots_dir = dirs["plots_dir"]
+rm_mean = options["rm_mean"]
 make_plots = options["make_plots"]
 min_picks = options["min_picks"]
 min_lat = options["min_lat"]
@@ -129,6 +130,8 @@ for f in tqdm(fs):
         ## THIS MIGHT BE REDUNANT: ##
         # Format the picks.
         tmp_str = StringIO()
+        if rm_mean:
+            df["tt"] = df["tt"]-df["tt"].mean()
         df.to_csv(tmp_str,header=None,index=None,sep="\t")
         tmp_str.seek(0)
         # Split the picks into lines.

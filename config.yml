@@ -12,6 +12,8 @@ spatial_outliers:
         # Directory to store plots.
         plots_dir: plotting
     options:
+        # Whether to remove the mean from traveltimes after filtering.
+        rm_mean: true
         # Whether to generate plots showing which picks were removed for each event or not.
         make_plots: true
         # Minimum number of picks required for each event.
